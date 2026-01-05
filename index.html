@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta property="og:title" content="場地形成測驗遊戲 V3 Firewall Proof Edition -  Kuse AI"><meta property="og:description" content="場地形成測驗遊戲 V3 Firewall Proof Edition"><meta property="og:url" content="https://www.kuse.ai/pages/%E5%A0%B4%E5%9C%B0%E5%BD%A2%E6%88%90%E6%B8%AC%E9%A9%97%E9%81%8A%E6%88%B2-V3-Firewall-Proof-Edition/MF2zFSBpDZ73DRMFS928Jd"><meta property="og:type" content="article"><meta property="og:site_name" content="Kuse AI"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="場地形成測驗遊戲 V3 Firewall Proof Edition -  Kuse AI"><meta name="twitter:description" content="場地形成測驗遊戲 V3 Firewall Proof Edition"><meta name="twitter:site" content="@kuseHQ"><link rel="canonical" href="https://www.kuse.ai/pages/%E5%A0%B4%E5%9C%B0%E5%BD%A2%E6%88%90%E6%B8%AC%E9%A9%97%E9%81%8A%E6%88%B2-V3-Firewall-Proof-Edition/MF2zFSBpDZ73DRMFS928Jd"><meta name="description" content="場地形成測驗遊戲 V3 Firewall Proof Edition">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>場地形成測驗遊戲 V3 Firewall Proof Edition -  Kuse AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #e0e7ff;
+            color: #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #c7d2fe;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .game-pin-display {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .game-pin-display .pin {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+        }
+
+        .player-list {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .player-item {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .player-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .question-card {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .answer-btn {
+            background: white;
+            border: 2px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .answer-btn:hover {
+            border-color: #667eea;
+            background: #f3f4f6;
+        }
+
+        .answer-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .answer-btn.correct {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .answer-btn.incorrect {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .timer {
+            background: #fef3c7;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #92400e;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-display .score {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .leaderboard {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .leaderboard-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            width: 50px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-indicator.connected {
+            background: #10b981;
+        }
+
+        .status-indicator.disconnected {
+            background: #ef4444;
+        }
+
+        .connection-status {
+            background: #f3f4f6;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+
+        .modal-body {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .kuse-branding {
+            text-align: center;
+            padding: 20px;
+            color: #9ca3af;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .kuse-branding:hover {
+            color: #667eea;
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .game-pin-display .pin {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+
+            .answer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"場地形成測驗遊戲 V3 Firewall Proof Edition -  Kuse AI","description":"場地形成測驗遊戲 V3 Firewall Proof Edition","url":"https://www.kuse.ai/pages/%E5%A0%B4%E5%9C%B0%E5%BD%A2%E6%88%90%E6%B8%AC%E9%A9%97%E9%81%8A%E6%88%B2-V3-Firewall-Proof-Edition/MF2zFSBpDZ73DRMFS928Jd","author":{"@type":"Organization","name":"Kuse AI"},"publisher":{"@type":"Organization","name":"Kuse AI","url":"https://www.kuse.ai"},"inLanguage":"en","alternateName":"場地形成測驗遊戲 V3 Firewall Proof Edition"}</script></head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>場地形成測驗遊戲</h1>
+            <div class="version-badge">V3 - Firewall Proof Edition 🛡️</div>
+        </div>
+
+        <div class="content">
+            <!-- Home Screen -->
+            <div id="homeScreen" class="screen active">
+                <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; color: #1f2937;">歡迎來到場地形成測驗</h2>
+                <p style="color: #6b7280; margin-bottom: 30px;">測試你對社會工作場地形成的理解！V3版本使用雲端中繼技術，完美解決學校WiFi防火牆連線問題。</p>
+                
+                <button class="btn" onclick="showScreen('hostSetup')">🎮 主持遊戲</button>
+                <button class="btn btn-secondary" onclick="showScreen('playerJoin')">👤 加入遊戲</button>
+                <button class="btn btn-secondary" onclick="showInfoModal()">ℹ️ 遊戲說明</button>
+            </div>
+
+            <!-- Host Setup Screen -->
+            <div id="hostSetup" class="screen">
+                <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; color: #1f2937;">主持設定</h2>
+                
+                <div class="input-group">
+                    <label>主持人名稱</label>
+                    <input type="text" id="hostName" placeholder="輸入你的名稱" value="主持人">
+                </div>
+
+                <button class="btn" onclick="createGame()">建立遊戲</button>
+                <button class="btn btn-secondary" onclick="showScreen('homeScreen')">返回</button>
+            </div>
+
+            <!-- Host Lobby Screen -->
+            <div id="hostLobby" class="screen">
+                <div class="connection-status">
+                    <span class="status-indicator connected"></span>
+                    <span>雲端伺服器已連接 (HiveMQ WebSocket)</span>
+                </div>
+
+                <div class="game-pin-display">
+                    <div style="font-size: 1.2rem; margin-bottom: 10px;">遊戲代碼</div>
+                    <div class="pin" id="gamePinDisplay">------</div>
+                    <div style="font-size: 0.9rem; margin-top: 10px;">學生可用手機或電腦加入</div>
+                </div>
+
+                <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 15px; color: #1f2937;">等待玩家加入...</h3>
+                <div id="playerListHost" class="player-list">
+                    <p style="text-align: center; color: #9ca3af;">尚無玩家加入</p>
+                </div>
+
+                <button class="btn" onclick="startQuiz()" id="startQuizBtn" disabled>開始測驗</button>
+                <button class="btn btn-secondary" onclick="cancelGame()">取消遊戲</button>
+            </div>
+
+            <!-- Host Question Screen -->
+            <div id="hostQuestion" class="screen">
+                <div class="timer" id="hostTimer">剩餘時間: 30秒</div>
+                
+                <div class="question-card">
+                    <div style="color: #667eea; font-weight: 600; margin-bottom: 10px;">
+                        題目 <span id="hostQuestionNumber">1</span> / 12
+                    </div>
+                    <div class="question-text" id="hostQuestionText"></div>
+                    <div class="answer-grid" id="hostAnswerGrid"></div>
+                </div>
+
+                <div style="background: #f3f4f6; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                    <div style="font-weight: 600; margin-bottom: 10px;">玩家答題狀態:</div>
+                    <div id="playerAnswerStatus"></div>
+                </div>
+            </div>
+
+            <!-- Host Results Screen -->
+            <div id="hostResults" class="screen">
+                <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; color: #1f2937; text-align: center;">🏆 遊戲結束</h2>
+                
+                <div class="leaderboard">
+                    <h3 style="font-size: 1.3rem; font-weight: 600; margin-bottom: 15px; color: #1f2937;">最終排行榜</h3>
+                    <div id="finalLeaderboard"></div>
+                </div>
+
+                <button class="btn" onclick="resetGame()">開始新遊戲</button>
+            </div>
+
+            <!-- Player Join Screen -->
+            <div id="playerJoin" class="screen">
+                <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; color: #1f2937;">加入遊戲</h2>
+                
+                <div class="input-group">
+                    <label>遊戲代碼</label>
+                    <input type="text" id="gamePin" placeholder="輸入6位數代碼" maxlength="6">
+                </div>
+
+                <div class="input-group">
+                    <label>你的名稱</label>
+                    <input type="text" id="playerName" placeholder="輸入你的名稱">
+                </div>
+
+                <button class="btn" onclick="joinGame()">加入遊戲</button>
+                <button class="btn btn-secondary" onclick="showScreen('homeScreen')">返回</button>
+            </div>
+
+            <!-- Player Waiting Screen -->
+            <div id="playerWaiting" class="screen">
+                <div class="connection-status">
+                    <span class="status-indicator connected"></span>
+                    <span>已連接到遊戲</span>
+                </div>
+
+                <div style="text-align: center; padding: 40px 20px;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">⏳</div>
+                    <h3 style="font-size: 1.3rem; font-weight: 600; color: #1f2937;">等待主持人開始遊戲...</h3>
+                    <p style="color: #6b7280; margin-top: 10px;">準備好測試你的知識了嗎？</p>
+                </div>
+
+                <div id="playerListPlayer" class="player-list">
+                    <h4 style="margin-bottom: 15px; font-weight: 600;">已加入的玩家:</h4>
+                </div>
+
+                <button class="btn btn-secondary" onclick="leaveGame()">離開遊戲</button>
+            </div>
+
+            <!-- Player Question Screen -->
+            <div id="playerQuestion" class="screen">
+                <div class="timer" id="playerTimer">剩餘時間: 30秒</div>
+                
+                <div class="question-card">
+                    <div style="color: #667eea; font-weight: 600; margin-bottom: 10px;">
+                        題目 <span id="playerQuestionNumber">1</span> / 12
+                    </div>
+                    <div class="question-text" id="playerQuestionText"></div>
+                    <div class="answer-grid" id="playerAnswerGrid"></div>
+                </div>
+
+                <div id="answerFeedback" style="display: none; margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center; font-weight: 600;"></div>
+            </div>
+
+            <!-- Player Results Screen -->
+            <div id="playerResults" class="screen">
+                <div class="score-display">
+                    <div style="font-size: 1.2rem; margin-bottom: 10px;">你的最終分數</div>
+                    <div class="score" id="playerFinalScore">0</div>
+                    <div style="font-size: 1rem; margin-top: 10px;">答對 <span id="playerCorrectCount">0</span> / 12 題</div>
+                </div>
+
+                <div class="leaderboard">
+                    <h3 style="font-size: 1.3rem; font-weight: 600; margin-bottom: 15px; color: #1f2937;">排行榜</h3>
+                    <div id="playerLeaderboard"></div>
+                </div>
+
+                <button class="btn" onclick="resetGame()">返回主頁</button>
+            </div>
+        </div>
+
+        <div class="kuse-branding" onclick="window.open('https://kuse.ai', '_blank')">
+            <span>made with</span>
+            <svg viewBox="0,0,160,44" xmlns="http://www.w3.org/2000/svg"><path d="m.01,20.65C-.43,8.25,9.3-2.03,22.04.34,34.78,2.72,43.29,8.32,43.29,22.9s-8.66,19.01-22.03,20.3C7.9,44.5.46,33.05.01,20.65z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m146.76,7.94c8.07,0,13.24,6.15,13.24,14.58v1.39h-20.75c.45,4.05,3.51,7.37,8.57,7.37,2.62,0,5.73-1.05,7.62-2.94l2.67,3.83c-2.67,2.55-6.62,3.88-10.9,3.88-8.07,0-14.08-5.6-14.08-14.08,0-7.76,5.67-14.02,13.63-14.02zm0,4.77c-5.01,0-7.29,3.83-7.57,7.1h15.13c-.11-3.16-2.28-7.1-7.57-7.1z" fill="currentColor"/><path d="m86.64,24.49c0,4.15,2.39,6.84,6.84,6.84,4.4,0,6.84-2.69,6.84-6.84V8.55h5.37v16.33c0,6.7-4.06,11.14-12.21,11.14-8.21,0-12.21-4.5-12.21-11.09V8.55h5.37v15.94zm32.99-16.55c4.49,0,8.06,1.47,10.6,3.86l-2.59,3.81c-2.05-2-5.28-3.08-8.06-3.08-2.88,0-4.84,1.37-4.84,3.32,0,1.91,2.64,2.54,5.81,3.27,4.59,1.08,10.26,2.4,10.26,8.46,0,4.94-3.76,8.41-11.14,8.41-4.98,0-8.94-1.76-11.24-4.11l2.54-4.11c1.86,1.91,5.18,3.67,8.84,3.67,3.91,0,5.57-1.66,5.57-3.62,0-2.3-2.88-2.98-6.21-3.76-4.54-1.08-9.87-2.3-9.87-8.06,0-4.5,4.2-8.06,10.31-8.06zM60.79,20.82,71.44,8.55h6.5L66.46,21.26,78.82,35.44h-6.5l-9.28-11.1-2.25,2.49v8.6h-5.33V8.55h5.33v12.27z" fill="currentColor"/></svg>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">🎮 遊戲說明</div>
+            <div class="modal-body">
+                <h3 style="font-weight: 600; margin-bottom: 10px;">V3版本特色 - 防火牆穿透技術</h3>
+                <p style="margin-bottom: 15px;">本版本採用<strong>雲端中繼</strong>連線技術，完美解決學校WiFi防火牆問題：</p>
+                
+                <ul class="feature-list">
+                    <li>使用 MQTT over WebSocket (WSS) 協定</li>
+                    <li>連接到公開雲端伺服器 (HiveMQ)</li>
+                    <li>支援 4G/5G + 學校WiFi 混合連線</li>
+                    <li>不受防火牆、NAT、UDP限制影響</li>
+                    <li>更穩定、更可靠的連線品質</li>
+                </ul>
+
+                <h3 style="font-weight: 600; margin-top: 20px; margin-bottom: 10px;">如何遊玩</h3>
+                <ol style="padding-left: 20px; color: #6b7280; line-height: 1.8;">
+                    <li>主持人點擊「主持遊戲」建立遊戲室</li>
+                    <li>玩家使用手機或電腦輸入6位數遊戲代碼加入</li>
+                    <li>主持人確認所有玩家加入後開始測驗</li>
+                    <li>每題30秒作答時間，越快答對分數越高</li>
+                    <li>12題結束後查看最終排行榜</li>
+                </ol>
+
+                <h3 style="font-weight: 600; margin-top: 20px; margin-bottom: 10px;">計分方式</h3>
+                <p style="color: #6b7280;">答對得分 = 1000分 × (剩餘秒數 / 30)</p>
+                <p style="color: #6b7280; margin-top: 5px;">例如: 剩餘20秒答對 = 1000 × (20/30) ≈ 667分</p>
+            </div>
+            <button class="btn" onclick="closeInfoModal()">關閉</button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Questions Database
+        const quizQuestions = [
+            {
+                question: `社會工作場地形成的核心概念是什麼？`,
+                answers: [`建立物理空間`, `創造互動關係`, `設計活動流程`, `制定規則制度`],
+                correct: 1
+            },
+            {
+                question: `在場地形成過程中，社工最重要的角色是？`,
+                answers: [`權威管理者`, `促進者與催化者`, `活動策劃者`, `資源提供者`],
+                correct: 1
+            },
+            {
+                question: `場地形成的首要目標是什麼？`,
+                answers: [`吸引更多參與者`, `建立信任與安全感`, `完成既定任務`, `展示專業能力`],
+                correct: 1
+            },
+            {
+                question: `哪一項不是場地形成的關鍵要素？`,
+                answers: [`參與者的主動性`, `空間的靈活性`, `嚴格的規則限制`, `關係的真實性`],
+                correct: 2
+            },
+            {
+                question: `在青少年服務中，場地形成應該強調？`,
+                answers: [`成人主導的結構`, `青少年的自主參與`, `競爭性的活動`, `學業成績提升`],
+                correct: 1
+            },
+            {
+                question: `場地形成中「邊界」的作用是？`,
+                answers: [`限制參與者行為`, `創造安全與歸屬感`, `區分內外群體`, `維持秩序管理`],
+                correct: 1
+            },
+            {
+                question: `社工在場地形成初期應該優先做什麼？`,
+                answers: [`建立詳細規則`, `展示專業知識`, `傾聽與觀察`, `設計複雜活動`],
+                correct: 2
+            },
+            {
+                question: `場地形成的「文化」指的是？`,
+                answers: [`活動的主題內容`, `共享的價值與規範`, `參與者的背景`, `場地的裝飾風格`],
+                correct: 1
+            },
+            {
+                question: `哪種做法最能促進場地形成？`,
+                answers: [`社工單向傳遞資訊`, `鼓勵參與者共同創造`, `複製成功案例`, `快速達成目標`],
+                correct: 1
+            },
+            {
+                question: `場地形成中的「儀式」有什麼作用？`,
+                answers: [`浪費時間的形式`, `強化歸屬與認同`, `展示傳統文化`, `測試參與度`],
+                correct: 1
+            },
+            {
+                question: `評估場地形成成效的最佳指標是？`,
+                answers: [`參與人數多寡`, `活動次數頻率`, `參與者的投入與連結`, `完成的任務數量`],
+                correct: 2
+            },
+            {
+                question: `場地形成失敗的常見原因是？`,
+                answers: [`缺乏足夠資源`, `社工過度控制`, `參與者能力不足`, `場地位置不佳`],
+                correct: 1
+            }
+        ];
+
+        // Global Game State
+        let gameState = {
+            role: null,
+            gamePin: null,
+            playerName: null,
+            players: [],
+            currentQuestion: 0,
+            score: 0,
+            answers: [],
+            timer: null,
+            timeLeft: 30,
+            mqttClient: null,
+            isHost: false
+        };
+
+        // MQTT Connection
+        function connectMQTT(gamePin, isHost) {
+            const clientId = `kuse-quiz-${Math.random().toString(36).substr(2, 9)}`;
+            const client = new Paho.MQTT.Client(`broker.hivemq.com`, 8884, `/mqtt`, clientId);
+
+            client.onConnectionLost = (responseObject) => {
+                console.log(`Connection lost: ${responseObject.errorMessage}`);
+                showConnectionError();
+            };
+
+            client.onMessageArrived = (message) => {
+                handleMQTTMessage(message);
+            };
+
+            const connectOptions = {
+                useSSL: true,
+                onSuccess: () => {
+                    console.log(`Connected to MQTT broker`);
+                    gameState.mqttClient = client;
+                    
+                    if (isHost) {
+                        client.subscribe(`kuse-quiz-v3/${gamePin}/to-host`);
+                        showScreen(`hostLobby`);
+                    } else {
+                        client.subscribe(`kuse-quiz-v3/${gamePin}/to-player`);
+                    }
+                },
+                onFailure: (error) => {
+                    console.log(`Connection failed: ${error.errorMessage}`);
+                    alert(`連線失敗，請檢查網路連線後重試`);
+                    showScreen(`homeScreen`);
+                }
+            };
+
+            client.connect(connectOptions);
+        }
+
+        function sendMQTTMessage(topic, payload) {
+            if (gameState.mqttClient && gameState.mqttClient.isConnected()) {
+                const message = new Paho.MQTT.Message(JSON.stringify(payload));
+                message.destinationName = topic;
+                gameState.mqttClient.send(message);
+            }
+        }
+
+        function handleMQTTMessage(message) {
+            const data = JSON.parse(message.payloadString);
+            
+            if (gameState.isHost) {
+                handleHostMessage(data);
+            } else {
+                handlePlayerMessage(data);
+            }
+        }
+
+        function handleHostMessage(data) {
+            switch(data.type) {
+                case `join`:
+                    addPlayer(data.playerName, data.playerId);
+                    break;
+                case `answer`:
+                    recordPlayerAnswer(data.playerId, data.answerIndex, data.timeLeft);
+                    break;
+                case `leave`:
+                    removePlayer(data.playerId);
+                    break;
+            }
+        }
+
+        function handlePlayerMessage(data) {
+            switch(data.type) {
+                case `start`:
+                    startPlayerQuiz();
+                    break;
+                case `question`:
+                    showPlayerQuestion(data.questionIndex);
+                    break;
+                case `results`:
+                    showPlayerResults(data.leaderboard);
+                    break;
+                case `playerUpdate`:
+                    updatePlayerList(data.players);
+                    break;
+            }
+        }
+
+        // Screen Management
+        function showScreen(screenId) {
+            document.querySelectorAll(`.screen`).forEach(screen => {
+                screen.classList.remove(`active`);
+            });
+            document.getElementById(screenId).classList.add(`active`);
+        }
+
+        // Host Functions
+        function createGame() {
+            const hostName = document.getElementById(`hostName`).value.trim();
+            if (!hostName) {
+                alert(`請輸入主持人名稱`);
+                return;
+            }
+
+            const gamePin = Math.floor(100000 + Math.random() * 900000).toString();
+            gameState.gamePin = gamePin;
+            gameState.playerName = hostName;
+            gameState.isHost = true;
+            gameState.players = [];
+
+            document.getElementById(`gamePinDisplay`).textContent = gamePin;
+            
+            connectMQTT(gamePin, true);
+        }
+
+        function addPlayer(playerName, playerId) {
+            const player = {
+                id: playerId,
+                name: playerName,
+                score: 0,
+                answers: []
+            };
+            
+            gameState.players.push(player);
+            updateHostPlayerList();
+            broadcastPlayerUpdate();
+
+            if (gameState.players.length > 0) {
+                document.getElementById(`startQuizBtn`).disabled = false;
+            }
+        }
+
+        function removePlayer(playerId) {
+            gameState.players = gameState.players.filter(p => p.id !== playerId);
+            updateHostPlayerList();
+            broadcastPlayerUpdate();
+
+            if (gameState.players.length === 0) {
+                document.getElementById(`startQuizBtn`).disabled = true;
+            }
+        }
+
+        function updateHostPlayerList() {
+            const listDiv = document.getElementById(`playerListHost`);
+            
+            if (gameState.players.length === 0) {
+                listDiv.innerHTML = `<p style="text-align: center; color: #9ca3af;">尚無玩家加入</p>`;
+                return;
+            }
+
+            listDiv.innerHTML = gameState.players.map(player => `
+                <div class="player-item">
+                    <div class="player-avatar">${player.name.charAt(0).toUpperCase()}</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600;">${player.name}</div>
+                        <div style="font-size: 0.9rem; color: #9ca3af;">準備就緒</div>
+                    </div>
+                </div>
+            `).join(``);
+        }
+
+        function broadcastPlayerUpdate() {
+            const playerNames = gameState.players.map(p => p.name);
+            sendMQTTMessage(`kuse-quiz-v3/${gameState.gamePin}/to-player`, {
+                type: `playerUpdate`,
+                players: playerNames
+            });
+        }
+
+        function startQuiz() {
+            gameState.currentQuestion = 0;
+            showScreen(`hostQuestion`);
+            
+            sendMQTTMessage(`kuse-quiz-v3/${gameState.gamePin}/to-player`, {
+                type: `start`
+            });
+
+            showHostQuestion(0);
+        }
+
+        function showHostQuestion(index) {
+            const question = quizQuestions[index];
+            
+            document.getElementById(`hostQuestionNumber`).textContent = index + 1;
+            document.getElementById(`hostQuestionText`).textContent = question.question;
+            
+            const answerGrid = document.getElementById(`hostAnswerGrid`);
+            answerGrid.innerHTML = question.answers.map((answer, i) => `
+                <div class="answer-btn ${i === question.correct ? 'correct' : ''}">${answer}</div>
+            `).join(``);
+
+            document.getElementById(`playerAnswerStatus`).innerHTML = gameState.players.map(player => `
+                <div style="padding: 5px 0; color: #9ca3af;">
+                    ${player.name}: 等待作答...
+                </div>
+            `).join(``);
+
+            sendMQTTMessage(`kuse-quiz-v3/${gameState.gamePin}/to-player`, {
+                type: `question`,
+                questionIndex: index
+            });
+
+            startHostTimer();
+        }
+
+        function startHostTimer() {
+            gameState.timeLeft = 30;
+            updateHostTimer();
+            
+            gameState.timer = setInterval(() => {
+                gameState.timeLeft--;
+                updateHostTimer();
+                
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(gameState.timer);
+                    setTimeout(() => nextQuestion(), 2000);
+                }
+            }, 1000);
+        }
+
+        function updateHostTimer() {
+            document.getElementById(`hostTimer`).textContent = `剩餘時間: ${gameState.timeLeft}秒`;
+        }
+
+        function recordPlayerAnswer(playerId, answerIndex, timeLeft) {
+            const player = gameState.players.find(p => p.id === playerId);
+            if (!player) return;
+
+            const question = quizQuestions[gameState.currentQuestion];
+            const isCorrect = answerIndex === question.correct;
+            const points = isCorrect ? Math.round(1000 * (timeLeft / 30)) : 0;
+
+            player.score += points;
+            player.answers.push({
+                questionIndex: gameState.currentQuestion,
+                answerIndex: answerIndex,
+                isCorrect: isCorrect,
+                points: points
+            });
+
+            updatePlayerAnswerStatus();
+        }
+
+        function updatePlayerAnswerStatus() {
+            const statusDiv = document.getElementById(`playerAnswerStatus`);
+            statusDiv.innerHTML = gameState.players.map(player => {
+                const answered = player.answers.some(a => a.questionIndex === gameState.currentQuestion);
+                return `
+                    <div style="padding: 5px 0; color: ${answered ? '#10b981' : '#9ca3af'};">
+                        ${player.name}: ${answered ? '✓ 已作答' : '等待作答...'}
+                    </div>
+                `;
+            }).join(``);
+        }
+
+        function nextQuestion() {
+            gameState.currentQuestion++;
+            
+            if (gameState.currentQuestion < quizQuestions.length) {
+                showHostQuestion(gameState.currentQuestion);
+            } else {
+                showHostResults();
+            }
+        }
+
+        function showHostResults() {
+            showScreen(`hostResults`);
+            
+            const sortedPlayers = [...gameState.players].sort((a, b) => b.score - a.score);
+            
+            const leaderboardDiv = document.getElementById(`finalLeaderboard`);
+            leaderboardDiv.innerHTML = sortedPlayers.map((player, index) => `
+                <div class="leaderboard-item">
+                    <div class="rank">#${index + 1}</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 1.1rem;">${player.name}</div>
+                        <div style="color: #9ca3af; font-size: 0.9rem;">
+                            答對 ${player.answers.filter(a => a.isCorrect).length} / ${quizQuestions.length} 題
+                        </div>
+                    </div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: #667eea;">
+                        ${player.score}
+                    </div>
+                </div>
+            `).join(``);
+
+            sendMQTTMessage(`kuse-quiz-v3/${gameState.gamePin}/to-player`, {
+                type: `results`,
+                leaderboard: sortedPlayers.map(p => ({
+                    name: p.name,
+                    score: p.score,
+                    correct: p.answers.filter(a => a.isCorrect).length
+                }))
+            });
+        }
+
+        function cancelGame() {
+            if (confirm(`確定要取消遊戲嗎？`)) {
+                disconnectMQTT();
+                resetGame();
+            }
+        }
+
+        // Player Functions
+        function joinGame() {
+            const gamePin = document.getElementById(`gamePin`).value.trim();
+            const playerName = document.getElementById(`playerName`).value.trim();
+
+            if (!gamePin || gamePin.length !== 6) {
+                alert(`請輸入6位數遊戲代碼`);
+                return;
+            }
+
+            if (!playerName) {
+                alert(`請輸入你的名稱`);
+                return;
+            }
+
+            gameState.gamePin = gamePin;
+            gameState.playerName = playerName;
+            gameState.isHost = false;
+            gameState.playerId = `player-${Math.random().toString(36).substr(2, 9)}`;
+
+            connectMQTT(gamePin, false);
+            
+            setTimeout(() => {
+                sendMQTTMessage(`kuse-quiz-v3/${gamePin}/to-host`, {
+                    type: `join`,
+                    playerName: playerName,
+                    playerId: gameState.playerId
+                });
+                showScreen(`playerWaiting`);
+            }, 1000);
+        }
+
+        function updatePlayerList(players) {
+            const listDiv = document.getElementById(`playerListPlayer`);
+            
+            listDiv.innerHTML = `
+                <h4 style="margin-bottom: 15px; font-weight: 600;">已加入的玩家:</h4>
+                ${players.map(name => `
+                    <div class="player-item">
+                        <div class="player-avatar">${name.charAt(0).toUpperCase()}</div>
+                        <div style="font-weight: 600;">${name}</div>
+                    </div>
+                `).join(``)}
+            `;
+        }
+
+        function startPlayerQuiz() {
+            gameState.currentQuestion = 0;
+            gameState.score = 0;
+            gameState.answers = [];
+        }
+
+        function showPlayerQuestion(index) {
+            showScreen(`playerQuestion`);
+            gameState.currentQuestion = index;
+            
+            const question = quizQuestions[index];
+            
+            document.getElementById(`playerQuestionNumber`).textContent = index + 1;
+            document.getElementById(`playerQuestionText`).textContent = question.question;
+            
+            const answerGrid = document.getElementById(`playerAnswerGrid`);
+            answerGrid.innerHTML = question.answers.map((answer, i) => `
+                <button class="answer-btn" onclick="selectAnswer(${i})">${answer}</button>
+            `).join(``);
+
+            document.getElementById(`answerFeedback`).style.display = `none`;
+
+            startPlayerTimer();
+        }
+
+        function startPlayerTimer() {
+            gameState.timeLeft = 30;
+            updatePlayerTimer();
+            
+            gameState.timer = setInterval(() => {
+                gameState.timeLeft--;
+                updatePlayerTimer();
+                
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(gameState.timer);
+                    disableAnswers();
+                }
+            }, 1000);
+        }
+
+        function updatePlayerTimer() {
+            document.getElementById(`playerTimer`).textContent = `剩餘時間: ${gameState.timeLeft}秒`;
+        }
+
+        function selectAnswer(answerIndex) {
+            clearInterval(gameState.timer);
+            
+            const question = quizQuestions[gameState.currentQuestion];
+            const isCorrect = answerIndex === question.correct;
+            
+            sendMQTTMessage(`kuse-quiz-v3/${gameState.gamePin}/to-host`, {
+                type: `answer`,
+                playerId: gameState.playerId,
+                answerIndex: answerIndex,
+                timeLeft: gameState.timeLeft
+            });
+
+            const buttons = document.querySelectorAll(`#playerAnswerGrid .answer-btn`);
+            buttons.forEach((btn, i) => {
+                btn.disabled = true;
+                if (i === question.correct) {
+                    btn.classList.add(`correct`);
+                } else if (i === answerIndex) {
+                    btn.classList.add(`incorrect`);
+                }
+            });
+
+            const feedback = document.getElementById(`answerFeedback`);
+            feedback.style.display = `block`;
+            
+            if (isCorrect) {
+                const points = Math.round(1000 * (gameState.timeLeft / 30));
+                gameState.score += points;
+                feedback.style.background = `#10b981`;
+                feedback.style.color = `white`;
+                feedback.textContent = `✓ 答對了！獲得 ${points} 分`;
+            } else {
+                feedback.style.background = `#ef4444`;
+                feedback.style.color = `white`;
+                feedback.textContent = `✗ 答錯了！正確答案是: ${question.answers[question.correct]}`;
+            }
+        }
+
+        function disableAnswers() {
+            const buttons = document.querySelectorAll(`#playerAnswerGrid .answer-btn`);
+            buttons.forEach(btn => btn.disabled = true);
+        }
+
+        function showPlayerResults(leaderboard) {
+            showScreen(`playerResults`);
+            
+            const playerData = leaderboard.find(p => p.name === gameState.playerName);
+            
+            document.getElementById(`playerFinalScore`).textContent = playerData.score;
+            document.getElementById(`playerCorrectCount`).textContent = playerData.correct;
+
+            const leaderboardDiv = document.getElementById(`playerLeaderboard`);
+            leaderboardDiv.innerHTML = leaderboard.map((player, index) => `
+                <div class="leaderboard-item ${player.name === gameState.playerName ? 'style="background: #e0e7ff;"' : ''}">
+                    <div class="rank">#${index + 1}</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 1.1rem;">
+                            ${player.name} ${player.name === gameState.playerName ? '(你)' : ''}
+                        </div>
+                        <div style="color: #9ca3af; font-size: 0.9rem;">
+                            答對 ${player.correct} / ${quizQuestions.length} 題
+                        </div>
+                    </div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: #667eea;">
+                        ${player.score}
+                    </div>
+                </div>
+            `).join(``);
+        }
+
+        function leaveGame() {
+            if (confirm(`確定要離開遊戲嗎？`)) {
+                sendMQTTMessage(`kuse-quiz-v3/${gameState.gamePin}/to-host`, {
+                    type: `leave`,
+                    playerId: gameState.playerId
+                });
+                disconnectMQTT();
+                resetGame();
+            }
+        }
+
+        // Utility Functions
+        function disconnectMQTT() {
+            if (gameState.mqttClient && gameState.mqttClient.isConnected()) {
+                gameState.mqttClient.disconnect();
+            }
+        }
+
+        function resetGame() {
+            clearInterval(gameState.timer);
+            disconnectMQTT();
+            
+            gameState = {
+                role: null,
+                gamePin: null,
+                playerName: null,
+                players: [],
+                currentQuestion: 0,
+                score: 0,
+                answers: [],
+                timer: null,
+                timeLeft: 30,
+                mqttClient: null,
+                isHost: false
+            };
+            
+            showScreen(`homeScreen`);
+        }
+
+        function showInfoModal() {
+            document.getElementById(`infoModal`).classList.add(`active`);
+        }
+
+        function closeInfoModal() {
+            document.getElementById(`infoModal`).classList.remove(`active`);
+        }
+
+        function showConnectionError() {
+            alert(`連線中斷，請檢查網路後重新加入遊戲`);
+            resetGame();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById(`infoModal`).addEventListener(`click`, (e) => {
+            if (e.target.id === `infoModal`) {
+                closeInfoModal();
+            }
+        });
+    </script>
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+</body>
+</html>
